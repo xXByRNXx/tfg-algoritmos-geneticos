@@ -7,7 +7,7 @@ from scipy.spatial.distance import pdist
 # =====================================================================
 # 1. PARÁMETROS FÍSICOS DEL SISTEMA
 # =====================================================================
-N_CARGAS = 100         # Número total de cargas puntuales idénticas (1 fija + 9 libres)
+N_CARGAS = 200         # Número total de cargas puntuales idénticas (1 fija + 9 libres)
 RADIO_DISCO = 1.0      # Radio R del disco conductor (unidades adimensionales)
 EPSILON = 1e-6         # Parámetro de regularización de Plummer (evita r_ij = 0)
 SEMILLA = 42           # Semilla para reproducibilidad científica
@@ -97,7 +97,7 @@ def ejecutar_simulacion():
     t_inicio = time.time()
 
     ga_instance = pygad.GA(
-        num_generations=800,
+        num_generations=100000,
         num_parents_mating=30,
         fitness_func=fitness_func,
         sol_per_pop=100,
@@ -184,7 +184,7 @@ def visualizar_resultados(mejor_solucion, historial_energia):
     
     # Dibujamos las N-1 cargas libres en blanco y destacamos la carga fija en verde/estrella
     ax2.scatter(x_opt[1:], y_opt[1:], color='white', edgecolors='black', s=75, zorder=5, label=f'Cargas libres ($N-1={N_CARGAS-1}$)')
-    ax2.scatter(x_opt[0], y_opt[0], color='#00ff00', edgecolors='black', marker='D', s=95, zorder=6, label='Carga anclada $(R, 0)$')
+    ax2.scatter(x_opt[0], y_opt[0], color='#00ff00', edgecolors='black', marker='D', s=95, zorder=6, label='Carga con $\theta_0 = 0$')
     
     ax2.set_title(f"Distribución de Equilibrio en el Disco ($N={N_CARGAS}$)", fontsize=12, fontweight='bold')
     ax2.set_xlabel("$x / R$", fontsize=11)
@@ -212,7 +212,7 @@ def visualizar_resultados(mejor_solucion, historial_energia):
     ax3.grid(True, linestyle='--', alpha=0.6)
     ax3.legend(loc='upper left', fontsize=9.5)
 
-    plt.suptitle("Módulo 1: Minimización Evolutiva con Reducción de Grados de Libertad (2N - 2)", fontsize=14, fontweight='bold', y=0.98)
+    plt.suptitle("Módulo 1: Minimización Evolutiva con Reducción de Grados de Libertad (2N - 1)", fontsize=14, fontweight='bold', y=0.98)
     plt.show()
 
 if __name__ == "__main__":
